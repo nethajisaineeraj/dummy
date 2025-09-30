@@ -50,7 +50,7 @@ class Login extends Component {
     const data = await response.json()
     if (response.ok) {
       const {history} = this.props
-      Cookies.set('jwt_token', data.jwt_token, { expires: 7 })
+      Cookies.set('jwt_token', data.jwt_token, {expires: 7})
       history.replace('/')
     } else {
       this.setState({showErrorMsg: true, errorMsg: data.error_msg})
